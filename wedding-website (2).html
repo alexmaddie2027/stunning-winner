@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --sage:#7a8c6e; --sage-light:#b5c4a8; --sage-pale:#e8ede4;
+  --olive:#5c6b3e; --eucalyptus:#9aab88;
+  --bark:#8b7355; --bark-light:#c4a882;
+  --cream:#f1ead8; --parchment:#ede5d4;
+  --ink:#3a3228; --ink-light:#6b5f52;
+}
+html, body { height:100%; overflow:hidden; }
+body { font-family:'Jost',sans-serif; background:var(--cream); color:var(--ink); }
+
+nav {
+  position:fixed; top:0; width:100%; z-index:100;
+  padding:1.1rem 3rem;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(190,197,164,0.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(122,140,110,0.2);
+}
+nav .monogram {
+  font-family:'Cormorant Garamond',serif; font-size:1.5rem;
+  font-style:italic; font-weight:300; color:var(--olive); cursor:pointer;
+}
+nav ul { list-style:none; display:flex; gap:2rem; }
+nav ul li a {
+  font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--ink-light); text-decoration:none; cursor:pointer;
+  padding-bottom:2px; border-bottom:1px solid transparent; transition:all 0.3s;
+}
+nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:var(--sage-light); }
+
+.page {
+  position:fixed; inset:0; padding-top:62px;
+  overflow-y:auto; opacity:0; pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity 0.45s ease, transform 0.45s ease;
+  background:var(--cream);
+}
+.page.active { opacity:1; pointer-events:all; transform:translateY(0); }
+
+.page-inner {
+  max-width:860px; margin:0 auto;
+  padding:5rem 2rem 6rem;
+  min-height:calc(100vh - 62px);
+  display:flex; flex-direction:column; justify-content:center;
+}
+
+.section-label { font-size:0.6rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--bark); margin-bottom:0.8rem; }
+.section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,4vw,3.5rem); font-weight:300; color:var(--ink); line-height:1.1; margin-bottom:1.8rem; }
+.section-title em { font-style:italic; color:var(--olive); }
+.divider-leaf { display:flex; align-items:center; gap:1rem; margin-bottom:2.5rem; }
+.divider-leaf::before { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--sage-light)); }
+.divider-leaf::after  { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--sage-light),transparent); }
+.divider-leaf-icon { color:var(--sage-light); font-size:0.7rem; }
+
+/* ── HOME ── */
+#page-home { overflow:hidden; }
+.home-inner { position:relative; width:100%; height:100%; }
+
+.wc-blob-1 {
+  position:absolute; width:65vw; height:65vw; max-width:700px; max-height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(181,196,168,0.28) 0%,rgba(181,196,168,0.1) 40%,transparent 68%);
+  top:-10%; right:-5%; pointer-events:none;
+}
+.wc-blob-2 {
+  position:absolute; width:40vw; height:30vw; max-width:450px; max-height:340px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(196,168,130,0.18) 0%,transparent 70%);
+  top:30%; right:15%; pointer-events:none;
+}
+.wc-blob-3 {
+  position:absolute; width:30vw; height:30vw; max-width:320px; max-height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(154,171,136,0.15) 0%,transparent 70%);
+  bottom:10%; left:30%; pointer-events:none;
+}
+.botanical-tr { position:absolute; top:0; right:0; width:260px; opacity:0.55; pointer-events:none; }
+.botanical-br { position:absolute; bottom:0; right:60px; width:140px; opacity:0.35; transform:rotate(180deg); pointer-events:none; }
+
+.home-meta { position:absolute; top:2rem; right:3rem; text-align:right; z-index:2; }
+.home-meta-date { font-size:1.5rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--bark); margin-bottom:0.4rem; }
+.home-meta-location { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.7rem; color:var(--ink-light); }
+.home-meta-line { width:200px; height:1px; background:var(--sage-light); margin:0.6rem 0 0 auto; }
+
+.home-names-block { position:absolute; bottom:3.5rem; left:3.5rem; z-index:2; }
+.home-eyebrow { font-size:0.58rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--bark); margin-bottom:0.8rem; }
+.home-name-1 { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,9vw,9rem); font-weight:300; line-height:0.9; color:var(--ink); display:block; }
+.home-amp { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3.5rem); font-weight:300; font-style:italic; color:var(--bark-light); display:block; margin:0.15em 0; line-height:1; }
+.home-name-2 { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,9vw,9rem); font-weight:300; font-style:italic; line-height:0.9; color:var(--olive); display:block; }
+
+/* ── STORY ── */
+.story-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.story-text p { font-size:0.97rem; line-height:1.9; color:var(--ink-light); margin-bottom:1.2rem; }
+.story-text p:first-child::first-letter { font-family:'Cormorant Garamond',serif; font-size:3.2rem; float:left; line-height:0.8; margin-right:0.1em; color:var(--sage); font-weight:300; }
+.story-img { aspect-ratio:3/4; background:linear-gradient(135deg,var(--sage-pale),var(--parchment)); border-radius:2px; position:relative; }
+.story-img::before { content:''; position:absolute; inset:12px; border:1px solid rgba(122,140,110,0.3); border-radius:1px; }
+.story-img-label { position:absolute; bottom:-1.4rem; right:0; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.85rem; color:var(--bark); }
+
+/* ── SCHEDULE ── */
+#page-schedule { background:var(--parchment); }
+.timeline { position:relative; padding-left:3rem; }
+.timeline::before { content:''; position:absolute; left:0.4rem; top:0.4rem; bottom:0; width:1px; background:linear-gradient(var(--sage-light),transparent); }
+.tl-item { position:relative; margin-bottom:2.8rem; }
+.tl-dot { position:absolute; left:-2.65rem; top:0.3rem; width:10px; height:10px; border-radius:50%; border:1.5px solid var(--sage); background:var(--parchment); }
+.tl-time { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--bark); margin-bottom:0.2rem; }
+.tl-event { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:300; color:var(--ink); margin-bottom:0.25rem; }
+.tl-detail { font-size:0.83rem; color:var(--ink-light); line-height:1.6; }
+
+/* ── RSVP ── */
+.rsvp-card { background:var(--sage-pale); border:1px solid rgba(122,140,110,0.25); border-radius:2px; padding:3.5rem; max-width:560px; margin:0 auto; text-align:center; position:relative; overflow:hidden; }
+.rsvp-card::before { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(181,196,168,0.4) 0%,transparent 70%); top:-80px; right:-80px; pointer-events:none; }
+.rsvp-sub { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; color:var(--bark); margin-bottom:1.2rem; }
+.rsvp-deadline { font-size:0.72rem; letter-spacing:0.15em; color:var(--ink-light); margin-bottom:2.5rem; text-transform:uppercase; }
+.rsvp-form { display:flex; flex-direction:column; gap:1rem; text-align:left; position:relative; z-index:1; }
+.rsvp-form input, .rsvp-form select, .rsvp-form textarea { font-family:'Jost',sans-serif; font-size:0.85rem; padding:0.75rem 1rem; border:1px solid rgba(122,140,110,0.35); background:rgba(255,255,255,0.6); color:var(--ink); border-radius:1px; outline:none; transition:border-color 0.3s; }
+.rsvp-form input:focus, .rsvp-form select:focus, .rsvp-form textarea:focus { border-color:var(--sage); }
+.rsvp-form textarea { resize:vertical; min-height:80px; }
+.rsvp-form label { font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--bark); margin-bottom:-0.4rem; }
+.btn-submit { padding:0.85rem; border:1.5px solid var(--olive); color:var(--olive); font-family:'Jost',sans-serif; font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.3s; margin-top:0.5rem; }
+.btn-submit:hover { background:var(--olive); color:var(--cream); }
+
+/* ── TRAVEL ── */
+.travel-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.tcard { border:1px solid rgba(122,140,110,0.25); border-radius:2px; padding:2rem 1.5rem; background:rgba(255,255,255,0.45); }
+.tcard-icon { font-size:1.4rem; margin-bottom:0.9rem; }
+.tcard-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:300; color:var(--ink); margin-bottom:0.5rem; }
+.tcard-text { font-size:0.82rem; line-height:1.7; color:var(--ink-light); }
+
+/* ── PARTY ── */
+#page-party { background:var(--parchment); }
+.party-grid { display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; }
+.pmember { text-align:center; width:150px; }
+.pavatar { width:90px; height:90px; border-radius:50%; margin:0 auto 0.9rem; background:linear-gradient(135deg,var(--sage-pale),var(--parchment)); border:1.5px solid rgba(122,140,110,0.35); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--olive); }
+.pname { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:300; color:var(--ink); margin-bottom:0.2rem; }
+.prole { font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--bark-light); }
+
+/* ── GALLERY ── */
+.gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; }
+.gcell { background:linear-gradient(135deg,var(--sage-pale),var(--parchment)); border-radius:1px; aspect-ratio:1; position:relative; overflow:hidden; }
+.gcell.wide { grid-column:span 2; aspect-ratio:2/1; }
+.gcell.tall { grid-row:span 2; aspect-ratio:1/2; }
+.gph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.82rem; color:rgba(122,140,110,0.55); }
+
+/* ── REGISTRY ── */
+.registry-wrap { text-align:center; max-width:560px; margin:0 auto; }
+.registry-wrap p { font-size:0.97rem; line-height:1.9; color:var(--ink-light); margin-bottom:2.5rem; }
+.registry-links { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
+.rbtn { padding:0.8rem 2.2rem; border:1px solid rgba(122,140,110,0.4); color:var(--ink-light); font-family:'Jost',sans-serif; font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.3s; }
+.rbtn:hover { background:var(--sage-pale); border-color:var(--sage); color:var(--olive); }
+
+@media(max-width:700px) {
+  .story-grid, .travel-cards { grid-template-columns:1fr; }
+  .party-grid { grid-template-columns:repeat(3,1fr); }
+  .botanical-tr, .botanical-br { display:none; }
+  nav ul { display:none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="monogram" onclick="showPage('home')">M & A</div>
+  <ul>
+    <li><a onclick="showPage('story')"    class="nav-link" data-page="story">Our Story</a></li>
+    <li><a onclick="showPage('schedule')" class="nav-link" data-page="schedule">Schedule</a></li>
+    <li><a onclick="showPage('rsvp')"     class="nav-link" data-page="rsvp">RSVP</a></li>
+    <li><a onclick="showPage('travel')"   class="nav-link" data-page="travel">Travel</a></li>
+    <li><a onclick="showPage('party')"    class="nav-link" data-page="party">On the Day</a></li>
+    <li><a onclick="showPage('gallery')"  class="nav-link" data-page="gallery">Gallery</a></li>
+    <li><a onclick="showPage('registry')" class="nav-link" data-page="registry">Registry</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-inner">
+    <div class="wc-blob-1"></div>
+    <div class="wc-blob-2"></div>
+    <div class="wc-blob-3"></div>
+
+    <div class="home-meta">
+      <div class="home-meta-date">Saturday · 8 May 2027</div>
+      <div class="home-meta-location">Glenworth Valley, New South Wales</div>
+      <div class="home-meta-line"></div>
+    </div>
+    
+     <div style="position:relative; padding-bottom:1.5rem;">
+       <div class="story-img">
+         <img src="eucalyptus.jpg" style="width:100%; height:100%; object-fit:cover; opacity: 0.3;">
+         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+         </div>
+       </div>
+     </div>
+
+    <div class="home-names-block">
+      <span class="home-name-1">Maddie</span>
+      <span class="home-amp">&amp;</span>
+      <span class="home-name-2">Alex</span>
+    </div>
+  </div>
+</div>
+
+<!-- OUR STORY -->
+<div class="page" id="page-story">
+  <style>
+    #page-story {
+      position: relative;       /* Required to anchor the background layer */
+      margin: 0;
+      padding: 4rem 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      z-index: 1;               /* Keeps content above the background */
+    }
+
+    /* This creates a separate transparent layer for your eucalyptus image */
+    #page-story::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('eucalyptus.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      opacity: 0.5;             /* Adjust this value (0.0 to 1.0) to change image transparency */
+      z-index: -1;              /* Pushes the image behind everything else */
+    }
+
+    /* 2. Turn your existing .page-inner container into the solid center box */
+    #page-story .page-inner {
+      background-color: rgba(255, 255, 255, 0.75); 
+      backdrop-filter: blur(6px); 
+      -webkit-backdrop-filter: blur(6px); /* Safari support */
+      width: 90%;                /* Responsive width for mobile screens */
+      max-width: 650px;          /* Maximum width on desktop screens */
+      padding: 3rem 2.5rem;      /* Generous spacing inside the box */
+      border-radius: 8px;        /* Soft rounded corners */
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Soft shadow for depth */
+      
+      /* Strips away any lingering borders or box rings */
+      border: none !important;
+      outline: none !important;
+    }
+    /* ── TO BE CONFIRMED ── */
+    .tbc { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:clamp(2.5rem,7vw,5.5rem); color:var(--olive); letter-spacing:0.02em; }
+    .tbc-line { width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--sage-light),transparent); margin:1.5rem auto 0; }
+    
+    .party-note { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--bark); margin:-0.8rem 0 1rem; }
+    
+    .sub-title { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; color:var(--ink); margin-bottom:0.8rem; }
+    .sub-title em { font-style:italic; color:var(--olive); }
+    .dress-code { margin-bottom:4rem; }
+    .dress-code p { font-size:0.97rem; line-height:1.9; color:var(--ink-light); max-width:800px; }
+    .swatches { display:flex; gap:0.8rem; margin-top:1.2rem; }
+    .swatch { width:34px; height:34px; border-radius:50%; border:1px solid rgba(122,140,110,0.3); }
+    
+    .gcell img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    
+    /* ── PARTY: eucalyptus background + glass box ── */
+    #page-party {
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus.jpg') center / cover no-repeat;
+    }
+    #page-party .page-inner {
+      background-color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 90%;
+      max-width: 860px;
+      min-height: 0;
+      margin: 2rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    /* ── REGISTRY: eucalyptus background + glass box ── */
+    #page-registry {
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus.jpg') center / cover no-repeat;
+    }
+    #page-registry .page-inner {
+      background-color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 90%;
+      max-width: 860px;
+      min-height: 0;
+      margin: 2rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    /* ── GALLERY: eucalyptus background + glass box ── */
+    #page-gallery {
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus2.jpg') center / cover no-repeat;
+    }
+    #page-gallery .page-inner {
+      background-color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 90%;
+      max-width: 860px;
+      min-height: 0;
+      margin: 2rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    /* ── TRAVEL: eucalyptus background + glass box ── */
+    #page-travel {
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus2.jpg') center / cover no-repeat;
+    }
+    #page-travel .page-inner {
+      background-color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 90%;
+      max-width: 860px;
+      min-height: 0;
+      margin: 2rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+  </style>
+
+  <div class="page-inner">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">How it all <em>began</em></h2>
+    <div class="divider-leaf"><span class="divider-leaf-icon">✦</span></div>
+    <div class="story-grid">
+      <div class="story-text">
+        <p>One sunny winter afternoon, a cute boy decided to watch an old friend's soccer game. He joined her and her friends for some food after the game, and caught the eye of one girl.</p>
+        <p>After more soccer games, the group got smaller until it was just Maddie and Alex deciding to hang out together. Six and a half years and a three-legged dog later, Alex got down on one knee beside a fire overlooking a sunset-kissed farm.</p>
+        <p>We're so glad you'll be there to witness the next chapter.</p>
+      </div>
+      <div style="position:relative; padding-bottom:1.5rem;">
+        <div class="story-img">
+          <img src="ourstory.jpg" style="width:100%; height:100%; object-fit:cover;">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="page" id="page-schedule">
+  <div class="page-inner" style="align-items:center; justify-content:center; text-align:center;">
+    <div class="tbc">to be confirmed</div>
+    <div class="tbc-line"></div>
+  </div>
+</div>
+
+
+<!-- RSVP -->
+<div class="page" id="page-rsvp">
+  <div class="page-inner" style="align-items:center; justify-content:center; text-align:center;">
+    <div class="tbc">stay tuned</div>
+    <div class="tbc-line"></div>
+  </div>
+</div>
+
+<!-- TRAVEL -->
+<div class="page" id="page-travel">
+  <div class="page-inner">
+    <div class="section-label">Getting Here</div>
+    <h2 class="section-title">Travel & <em>Accommodation</em></h2>
+    <div class="divider-leaf"><span class="divider-leaf-icon">✦</span></div>
+    <div class="travel-cards">
+      <div class="tcard"><div class="tcard-icon">💍</div><div class="tcard-title">Ceremony</div><div class="tcard-text">The ceremony will take place at The Lookout, Glenworth Valley.</div></div>
+      <div class="tcard"><div class="tcard-icon">🥂</div><div class="tcard-title">Reception</div><div class="tcard-text">After the ceremony, we will head down the mountain to Glenworth Valley Wilderness Adventures.</div></div>
+      <div class="tcard"><div class="tcard-icon">🏎️</div><div class="tcard-title">Driving</div><div class="tcard-text">From the M1, take the Peats Ridge Rd exit and turn left onto Cooks Rd. There are carparks at both the ceremony and reception venues.</div></div>
+      <div class="tcard"><div class="tcard-icon">🚂</div><div class="tcard-title">Train in</div><div class="tcard-text">Leave the car at home! The nearest train station is Gosford, approx. 15 mins drive from the ceremony location.</div></div>
+      <div class="tcard"><div class="tcard-icon">⛺</div><div class="tcard-title">Stay onsite</div><div class="tcard-text">Glenworth Valley offers camping and glamping options: https://glenworth.com.au/glamping/ https://glenworth.com.au/camping/ </div></div>
+      <div class="tcard"><div class="tcard-icon">🏡</div><div class="tcard-title">Stay nearby</div><div class="tcard-text">There are many hotels and AirBnBs on the Central Coast. As the ceremony will be in the early afternoon, we recommend checking in on the Friday night too.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ON THE DAY -->
+<div class="page" id="page-party">
+  <div class="page-inner">
+    <div class="section-label">Good to Know</div>
+    <h2 class="section-title">On the <em>Day</em></h2>
+    <div class="divider-leaf"><span class="divider-leaf-icon">✦</span></div>
+
+    <div class="dress-code">
+      <h3 class="sub-title">Dress <em>Code</em></h3>
+      <p>Formal: Think midi to floor length dresses and suits. We kindly ask that you avoid white, ivory and green.</p>
+      <img src="dress-code.svg" class="dress-img" alt="Dress code inspiration">
+    </div>
+
+    <h3 class="sub-title">The Wedding <em>Party</em></h3>
+    <p class="party-note">If you have any issues on the day, please find one of our closest below</p>
+    <div class="party-grid">
+      <div class="pmember"><div class="pavatar">Y</div><div class="pname">Yiannis</div><div class="prole">Groomsman</div></div>
+      <div class="pmember"><div class="pavatar">J</div><div class="pname">Josh</div><div class="prole">Groomsman</div></div>
+      <div class="pmember"><div class="pavatar">J</div><div class="pname">Josh</div><div class="prole">Groomsman</div></div>
+      <div class="pmember"><div class="pavatar">T</div><div class="pname">Tom</div><div class="prole">Groomsman</div></div>
+      <div class="pmember"><div class="pavatar">H</div><div class="pname">Helen</div><div class="prole">Bridesmaid</div></div>
+      <div class="pmember"><div class="pavatar">B</div><div class="pname">Belinda</div><div class="prole">Bridesmaid</div></div>
+      <div class="pmember"><div class="pavatar">?</div><div class="pname">Surprise</div><div class="prole">Bridesmaid</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="page" id="page-gallery">
+  <div class="page-inner">
+    <div class="section-label">Memories</div>
+    <h2 class="section-title">Photo <em>Gallery</em></h2>
+    <div class="divider-leaf"><span class="divider-leaf-icon">✦</span></div>
+    <div class="gallery-grid">
+      <div class="gcell"><img src="gallery1.jpeg" alt=""></div>
+      <div class="gcell"><img src="gallery5.jpeg" alt=""></div>
+      <div class="gcell tall"><img src="gallery4.jpeg" alt=""></div>
+      <div class="gcell"><img src="gallery3.jpeg" alt=""></div>
+      <div class="gcell"><img src="gallery2.jpeg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTRY -->
+<div class="page" id="page-registry">
+  <div class="page-inner" style="align-items:center; justify-content:center; text-align:center;">
+    <div class="section-label">Gifts</div>
+    <h2 class="section-title">The <em>Registry</em></h2>
+    <div class="divider-leaf" style="max-width:400px; width:100%;"><span class="divider-leaf-icon">✦</span></div>
+    <div class="registry-wrap">
+      <p>Your presence is truly the only gift we need. If you'd like to give a gift, a contribution toward our honeymoon or future plans would be genuinely appreciated.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); page.scrollTop = 0; }
+  const link = document.querySelector('[data-page="' + id + '"]');
+  if (link) link.classList.add('active');
+}
+</script>
+</body>
+</html>
