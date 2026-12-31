@@ -94,6 +94,12 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 .home-amp { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3.5vw,3.5rem); font-weight:300; font-style:italic; color:var(--bark-light); display:block; margin:0.15em 0; line-height:1; }
 .home-name-2 { font-family:'Cormorant Garamond',serif; font-size:clamp(4.5rem,9vw,9rem); font-weight:300; font-style:italic; line-height:0.9; color:var(--olive); display:block; }
 
+.countdown { display:flex; justify-content:flex-end; gap:1.4rem; margin-top:1.4rem; }
+.cd-box { text-align:center; }
+.cd-num { font-family:'Cormorant Garamond',serif; font-size:2.4rem; font-weight:300; color:var(--olive); line-height:1; }
+.cd-label { font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--bark); margin-top:0.3rem; }
+.cd-done { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.6rem; color:var(--olive); }
+
 /* ── STORY ── */
 .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
 .story-text p { font-size:0.97rem; line-height:1.9; color:var(--ink-light); margin-bottom:1.2rem; }
@@ -180,6 +186,8 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
   .home-names-block { left:1.5rem; bottom:2rem; }
   .home-name-1, .home-name-2 { font-size:clamp(3.5rem,18vw,5rem); }
   .home-meta { top:1rem; right:1.2rem; }
+  .countdown { gap:0.9rem; }
+  .cd-num { font-size:1.6rem; }
 
   /* other pages */
   .rsvp-card { padding:2rem 1.2rem; }
@@ -207,7 +215,6 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 </nav>
 
 <!-- HOME -->
-<!-- HOME -->
 <div class="page active" id="page-home">
   <div class="home-inner">
     <div class="wc-blob-1"></div>
@@ -218,8 +225,13 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
       <div class="home-meta-date">Saturday · 8 May 2027</div>
       <div class="home-meta-location">Glenworth Valley, New South Wales</div>
       <div class="home-meta-line"></div>
+      <div class="countdown" id="countdown">
+          <div class="cd-box"><div class="cd-num" id="cd-days">0</div><div class="cd-label">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-hours">0</div><div class="cd-label">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-mins">0</div><div class="cd-label">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-secs">0</div><div class="cd-label">Secs</div></div>
+      </div>
     </div>
-
     <div class="home-names-block">
       <span class="home-name-1">Maddie</span>
       <span class="home-amp">&amp;</span>
@@ -496,7 +508,7 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     <h2 class="section-title">Wishing <em>Well</em></h2>
     <div class="divider-leaf" style="max-width:400px; width:100%;"><span class="divider-leaf-icon">✦</span></div>
     <div class="registry-wrap">
-      <p>Your presence is the greatest gift. But if you'd like to add to our honeymoon fund, there'll be a wishing well on the night.</p>
+      <p>Your presence is the gift. But if you'd like to add to our honeymoon fund, there'll be a wishing well on the night.</p>
     </div>
   </div>
 </div>
@@ -515,6 +527,19 @@ function showPage(id) {
   const link = document.querySelector('[data-page="' + id + '"]');
   if (link) link.classList.add('active');
 }
+function updateCountdown() {
+  const target = new Date('2027-05-08T14:00:00+10:00');
+  const diff = target - new Date();
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  if (diff <= 0) { el.innerHTML = '<div class="cd-done">Today is the day!</div>'; return; }
+  document.getElementById('cd-days').textContent  = Math.floor(diff / 86400000);
+  document.getElementById('cd-hours').textContent = Math.floor(diff / 3600000) % 24;
+  document.getElementById('cd-mins').textContent  = Math.floor(diff / 60000) % 60;
+  document.getElementById('cd-secs').textContent  = Math.floor(diff / 1000) % 60;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
