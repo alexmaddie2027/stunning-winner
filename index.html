@@ -135,6 +135,7 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 /* ── PARTY ── */
 #page-party { background:var(--parchment); }
 .party-grid { display:flex; flex-wrap:wrap; gap:2rem; justify-content:center; }
+.party-grid { margin-bottom:4rem; }
 .pmember { text-align:center; width:150px; }
 .pavatar { width:90px; height:90px; border-radius:50%; margin:0 auto 0.9rem; background:linear-gradient(135deg,var(--sage-pale),var(--parchment)); border:1.5px solid rgba(122,140,110,0.35); display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--olive); }
 .pname { font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:300; color:var(--ink); margin-bottom:0.2rem; }
@@ -200,7 +201,7 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     <li><a onclick="showPage('travel')"   class="nav-link" data-page="travel">Travel</a></li>
     <li><a onclick="showPage('party')"    class="nav-link" data-page="party">On the Day</a></li>
     <li><a onclick="showPage('gallery')"  class="nav-link" data-page="gallery">Gallery</a></li>
-    <li><a onclick="showPage('registry')" class="nav-link" data-page="registry">Registry</a></li>
+    <li><a onclick="showPage('registry')" class="nav-link" data-page="registry">Wishing Well</a></li>
   </ul>
   <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
 </nav>
@@ -329,10 +330,21 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
       border-radius: 8px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.08);
     }
+    .map-wrap { margin-top:2.5rem; border-radius:8px; overflow:hidden; border:1px solid rgba(122,140,110,0.3); }
+    .map-wrap iframe { display:block; width:100%; height:350px; border:0; }
+    
     /* ── HOME: eucalyptus background ── */
     #page-home {
       background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus.jpg') center / cover no-repeat;
 }
+    .faq { margin-bottom:4rem; }
+    .faq-item { border-bottom:1px solid rgba(122,140,110,0.3); padding:1rem 0; }
+    .faq-item summary { font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--ink); cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:'+'; color:var(--olive); font-size:1.4rem; }
+    .faq-item[open] summary::after { content:'−'; }
+    .faq-item p { font-size:0.95rem; line-height:1.8; color:var(--ink-light); margin-top:0.8rem; }
+    
   </style>
 
   <div class="page-inner">
@@ -381,11 +393,17 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     <div class="divider-leaf"><span class="divider-leaf-icon">✦</span></div>
     <div class="travel-cards">
       <div class="tcard"><div class="tcard-icon">💍</div><div class="tcard-title">Ceremony</div><div class="tcard-text">The ceremony will take place at The Lookout, Glenworth Valley.</div></div>
-      <div class="tcard"><div class="tcard-icon">🥂</div><div class="tcard-title">Reception</div><div class="tcard-text">After the ceremony, we will head down the mountain to Glenworth Valley Wilderness Adventures.</div></div>
+      <div class="tcard"><div class="tcard-icon">🥂</div><div class="tcard-title">Reception</div><div class="tcard-text">After the ceremony, we will head down the mountain to The Valley Events Centre.</div></div>
       <div class="tcard"><div class="tcard-icon">🏎️</div><div class="tcard-title">Driving</div><div class="tcard-text">From the M1, take the Peats Ridge Rd exit and turn left onto Cooks Rd. There are carparks at both the ceremony and reception venues.</div></div>
       <div class="tcard"><div class="tcard-icon">🚂</div><div class="tcard-title">Train in</div><div class="tcard-text">Leave the car at home! The nearest train station is Gosford, approx. 15 mins drive from the ceremony location.</div></div>
       <div class="tcard"><div class="tcard-icon">⛺</div><div class="tcard-title">Stay onsite</div><div class="tcard-text">Glenworth Valley offers camping and glamping options: https://glenworth.com.au/glamping/ https://glenworth.com.au/camping/ </div></div>
       <div class="tcard"><div class="tcard-icon">🏡</div><div class="tcard-title">Stay nearby</div><div class="tcard-text">There are many hotels and AirBnBs on the Central Coast. As the ceremony will be in the early afternoon, we recommend checking in on the Friday night too.</div></div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7921.586374808737!2d151.19669166523343!3d-33.40716043119726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b0d492042852707%3A0x559272337803901!2sThe%20Lookout%2C%20Glenworth%20Valley!5e0!3m2!1sen!2sau!4v1798683301404!5m2!1sen!2sau" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.752735538531!2d151.19036547568936!3d-33.40361457340778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b0d49de7f882975%3A0xf25c6f682536b6c6!2sThe%20Valley%20Events%20Centre%20at%20Glenworth%20Valley!5e0!3m2!1sen!2sau!4v1798683459766!5m2!1sen!2sau" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </div>
@@ -404,7 +422,7 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     </div>
 
     <h3 class="sub-title">The Wedding <em>Party</em></h3>
-    <p class="party-note">If you have any issues on the day, please find one of our closest below</p>
+    <p class="party-note">Alex and Maddie would like to enjoy their special day! If you have any issues on the day, please find one of our closest below.</p>
     <div class="party-grid">
       <div class="pmember"><div class="pavatar">Y</div><div class="pname">Yiannis</div><div class="prole">Groomsman</div></div>
       <div class="pmember"><div class="pavatar">J</div><div class="pname">Josh</div><div class="prole">Groomsman</div></div>
@@ -414,8 +432,46 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
       <div class="pmember"><div class="pavatar">B</div><div class="pname">Belinda</div><div class="prole">Bridesmaid</div></div>
       <div class="pmember"><div class="pavatar">?</div><div class="pname">Surprise</div><div class="prole">Bridesmaid</div></div>
     </div>
+    
+    <h3 class="sub-title">Frequently Asked <em>Questions</em></h3>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Can I bring a plus one?</summary>
+        <p>Your invitation will say who is invited. If you're unsure, please ask us.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are children invited?</summary>
+        <p>Unfortunately not, this is an adults-only event.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When do we need to RSVP by?</summary>
+        <p>Please stay tuned for your official invite.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the dress code?</summary>
+        <p>See above for inspiration.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Are the wedding ceremony and reception held at the same venue?</summary>
+        <p>Both the ceremony and reception will be held on the Glenworth Valley events site, but the ceremony will be at The Lookout (at the top, towards the beginning of the driveway) and the reception will follow at The Valley Events Centre at the base of the valley. Please note the reception venue is not within walking distance of the ceremony, and there is no safe path to walk.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there parking available?</summary>
+        <p>Yes, there are carparks at both The Lookout and The Valley Events Centre.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What time should we arrive?</summary>
+        <p>Please stay tuned for the schedule.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Any other questions?</summary>
+        <p>If you have a question that isn't answered above, feel free to reach out to Alex or Maddie before the big day. If you have any questions on the day, please ask one of the wedding party.</p>
+      </details>
+    </div>
   </div>
 </div>
+
+
 
 <!-- GALLERY -->
 <div class="page" id="page-gallery">
@@ -437,10 +493,10 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 <div class="page" id="page-registry">
   <div class="page-inner" style="align-items:center; justify-content:center; text-align:center;">
     <div class="section-label">Gifts</div>
-    <h2 class="section-title">The <em>Registry</em></h2>
+    <h2 class="section-title">Wishing <em>Well</em></h2>
     <div class="divider-leaf" style="max-width:400px; width:100%;"><span class="divider-leaf-icon">✦</span></div>
     <div class="registry-wrap">
-      <p>Your presence is truly the only gift we need. If you'd like to give a gift, a contribution toward our honeymoon or future plans would be genuinely appreciated.</p>
+      <p>Your presence is the gift. But if you'd like to add to our honeymoon fund, there'll be a wishing well on the night.</p>
     </div>
   </div>
 </div>
