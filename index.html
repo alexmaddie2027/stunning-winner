@@ -82,8 +82,6 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
   background:radial-gradient(circle,rgba(154,171,136,0.15) 0%,transparent 70%);
   bottom:10%; left:30%; pointer-events:none;
 }
-.botanical-tr { position:absolute; top:0; right:0; width:260px; opacity:0.55; pointer-events:none; }
-.botanical-br { position:absolute; bottom:0; right:60px; width:140px; opacity:0.35; transform:rotate(180deg); pointer-events:none; }
 
 .home-meta { position:absolute; top:2rem; right:3rem; text-align:right; z-index:2; }
 .home-meta-date { font-size:1.5rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--bark); margin-bottom:0.4rem; }
@@ -159,8 +157,35 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 @media(max-width:700px) {
   .story-grid, .travel-cards { grid-template-columns:1fr; }
   .party-grid { grid-template-columns:repeat(3,1fr); }
-  .botanical-tr, .botanical-br { display:none; }
-  nav ul { display:none; }
+  .home-meta-date { font-size:0.9rem; letter-spacing:0.15em; }
+  .home-meta-location { font-size:1.2rem; }
+  .home-meta-line { width:100px; }
+}
+
+.menu-btn { display:none; background:none; border:none; font-size:1.6rem; color:var(--olive); cursor:pointer; }
+
+@media(max-width:700px) {
+  /* menu */
+  nav { padding:0.9rem 1.2rem; }
+  .menu-btn { display:block; }
+  nav ul { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; padding:0.5rem 0; background:rgba(245,240,232,0.98); border-bottom:1px solid rgba(122,140,110,0.2); }
+  nav ul.open { display:flex; }
+  nav ul li a { display:block; padding:0.9rem 1.5rem; font-size:0.75rem; }
+
+  /* general spacing */
+  .page-inner { padding:3rem 1.2rem 4rem; }
+
+  /* home page */
+  .home-names-block { left:1.5rem; bottom:2rem; }
+  .home-name-1, .home-name-2 { font-size:clamp(3.5rem,18vw,5rem); }
+  .home-meta { top:1rem; right:1.2rem; }
+
+  /* other pages */
+  .rsvp-card { padding:2rem 1.2rem; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+  .gcell.wide { grid-column:span 2; }
+  .pmember { width:140px; }
+  #page-story::before { background-attachment:scroll; }
 }
 </style>
 </head>
@@ -177,8 +202,10 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     <li><a onclick="showPage('gallery')"  class="nav-link" data-page="gallery">Gallery</a></li>
     <li><a onclick="showPage('registry')" class="nav-link" data-page="registry">Registry</a></li>
   </ul>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
 </nav>
 
+<!-- HOME -->
 <!-- HOME -->
 <div class="page active" id="page-home">
   <div class="home-inner">
@@ -191,14 +218,6 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
       <div class="home-meta-location">Glenworth Valley, New South Wales</div>
       <div class="home-meta-line"></div>
     </div>
-    
-     <div style="position:relative; padding-bottom:1.5rem;">
-       <div class="story-img">
-         <img src="eucalyptus.jpg" style="width:100%; height:100%; object-fit:cover; opacity: 0.3;">
-         <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-         </div>
-       </div>
-     </div>
 
     <div class="home-names-block">
       <span class="home-name-1">Maddie</span>
@@ -211,47 +230,22 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 <!-- OUR STORY -->
 <div class="page" id="page-story">
   <style>
+    /* ── STORY: eucalyptus background + glass box ── */
     #page-story {
-      position: relative;       /* Required to anchor the background layer */
-      margin: 0;
-      padding: 4rem 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-sizing: border-box;
-      z-index: 1;               /* Keeps content above the background */
-    }
-
-    /* This creates a separate transparent layer for your eucalyptus image */
-    #page-story::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url('eucalyptus.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      opacity: 0.5;             /* Adjust this value (0.0 to 1.0) to change image transparency */
-      z-index: -1;              /* Pushes the image behind everything else */
-    }
-
-    /* 2. Turn your existing .page-inner container into the solid center box */
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus.jpg') center / cover no-repeat;
+}
     #page-story .page-inner {
-      background-color: rgba(255, 255, 255, 0.75); 
-      backdrop-filter: blur(6px); 
-      -webkit-backdrop-filter: blur(6px); /* Safari support */
-      width: 90%;                /* Responsive width for mobile screens */
-      max-width: 650px;          /* Maximum width on desktop screens */
-      padding: 3rem 2.5rem;      /* Generous spacing inside the box */
-      border-radius: 8px;        /* Soft rounded corners */
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Soft shadow for depth */
-      
-      /* Strips away any lingering borders or box rings */
-      border: none !important;
-      outline: none !important;
-    }
+      background-color: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      width: 90%;
+      max-width: 650px;
+      min-height: 0;
+      margin: 2rem auto;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
     /* ── TO BE CONFIRMED ── */
     .tbc { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:300; font-size:clamp(2.5rem,7vw,5.5rem); color:var(--olive); letter-spacing:0.02em; }
     .tbc-line { width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--sage-light),transparent); margin:1.5rem auto 0; }
@@ -262,6 +256,7 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
     .sub-title em { font-style:italic; color:var(--olive); }
     .dress-code { margin-bottom:4rem; }
     .dress-code p { font-size:0.97rem; line-height:1.9; color:var(--ink-light); max-width:800px; }
+    .dress-img { display:block; width:100%; max-width:100%; height:auto; margin-top:1.5rem; }
     .swatches { display:flex; gap:0.8rem; margin-top:1.2rem; }
     .swatch { width:34px; height:34px; border-radius:50%; border:1px solid rgba(122,140,110,0.3); }
     
@@ -334,6 +329,10 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
       border-radius: 8px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.08);
     }
+    /* ── HOME: eucalyptus background ── */
+    #page-home {
+      background: linear-gradient(rgba(245,240,232,0.5), rgba(245,240,232,0.5)), url('eucalyptus.jpg') center / cover no-repeat;
+}
   </style>
 
   <div class="page-inner">
@@ -447,7 +446,12 @@ nav ul li a:hover, nav ul li a.active { color:var(--olive); border-bottom-color:
 </div>
 
 <script>
+function toggleMenu() {
+  document.querySelector('nav ul').classList.toggle('open');
+}
+
 function showPage(id) {
+  document.querySelector('nav ul').classList.remove('open');
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-link').forEach(a => a.classList.remove('active'));
   const page = document.getElementById('page-' + id);
